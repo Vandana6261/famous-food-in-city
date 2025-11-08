@@ -1,0 +1,88 @@
+*{
+margin : 0;
+padding : 0;
+box-sizing : border-box;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    background-image: url(../images//indexBg2.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.main {
+    width: 80%;
+    margin: auto;
+    padding: 30px;
+    /* background-color: red; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+}
+
+.btnDiv {
+    display: flex;
+    /* background-color: blue; */
+    width: 80%;
+    justify-content: center;
+    gap: 80px;
+}
+.btn {
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 1);
+    background-color: rgba(99, 98, 98, 0.527);
+    font-size: 18px;
+}
+.form {
+    /* background-color: red; */
+    padding: 30px 40px;
+    height: auto;
+    width: 80%; 
+    position: absolute;
+    top: -500%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(97, 96, 96, 0.562);
+    border-radius: 10px;
+    background-color: rgba(128, 128, 128, 0.151);
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.7);
+    /* transition: all 0.5; */
+}
+
+
+input {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 40px;
+    /* background-color: rgba(128, 128, 128, 0.795); */
+    outline: none;
+    font-size: 18px;
+    /* color: white; */
+}
+input::placeholder {
+    /* color: rgb(65, 61, 61); */
+}
+button {
+    padding: 10px 40px;
+    border: none;
+    border-radius: 40px;
+    /* background-color: rgba(128, 128, 128, 0.795); */
+    /* color: white; */
+    font-size: 18px;
+}
+#login-form {
+    /* display: none; */
+}
+#sign-up-form {
+    /* display: none; */
+}
