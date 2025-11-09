@@ -84,7 +84,7 @@ signupForm.addEventListener("submit", (e) => {
       // loginUser[0] = loginUserObject;
       // localStorage.setItem("loginUser", JSON.stringify(loginUser))
       
-      window.location.href = "../main.html"
+      window.location.href = "./main.html"
       nameField.value = "";
       userNameField.value = "";
       emailField.value = "";
@@ -114,7 +114,7 @@ loginForm.addEventListener("submit", (e) => {
     loginUser[0] = loginUserObject
     localStorage.setItem("loginUser", JSON.stringify(loginUser))
     console.log("Login successfull")
-    window.location.href = "../main.html"
+    window.location.href = "./main.html"
     userNameField.value = "";
     passwordField.value = "";
 
