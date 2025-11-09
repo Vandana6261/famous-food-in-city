@@ -113,8 +113,8 @@ loginForm.addEventListener("submit", (e) => {
     let loginUserObject = allUser.filter((eachUser) => {
       return eachUser.userName == userName
     })
-    console.log(loginUserObject)
-    loginUser[0] = loginUserObject
+    console.log("loginUserObject : ", loginUserObject)
+    loginUser[0] = loginUserObject[0]
     localStorage.setItem("loginUser", JSON.stringify(loginUser))
     console.log("Login successfull")
     window.location.href = "./main.html"

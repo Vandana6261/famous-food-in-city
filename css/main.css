@@ -76,12 +76,17 @@ i:hover {
 
 }
 .foodImg {
+    /* background-color: red; */
+    max-width: 300px;
+    max-height: 250px;
     border-radius: 30px;
     /* background-color: rebeccapurple; */
     overflow: hidden;
 }
 img {
-    max-width: 300px;
+    width: 100%;
+    overflow: hidden;
+    overflow-y: hidden;
     /* max-height: 200px; */
 }
 p {
@@ -92,4 +97,15 @@ p {
     border-radius: 10px;
     padding: 10px 20px;
     margin-top: 10px;
+}
+
+
+@media screen and (max-width: 550px) {
+    input {
+        margin-bottom: 10px;
+    }
+    .rightDiv {
+        flex-direction: column;
+    }
+
 }

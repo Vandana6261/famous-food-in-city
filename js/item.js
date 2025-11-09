@@ -30,10 +30,10 @@ form.addEventListener("submit", (e) => {
     allItems.push(item)
     // console.log(allItems)
     localStorage.setItem("allItems", JSON.stringify(allItems))
-
-    let loginUserName = loginUser[0].userName;
+    // console.log(loginUser)
+    let loginUserName = loginUser[0].userName; 
     // console.log(loginUserName)
-    console.log(loginUser[0].userName)
+    // console.log(loginUser[0].userName)
 
     loginUser[0].items.push(item)
     localStorage.setItem("loginUser", JSON.stringify(loginUser))
@@ -43,7 +43,6 @@ form.addEventListener("submit", (e) => {
             let newItems = [...eachElem.items]
             newItems.push(item)
             return {...eachElem, items: newItems}
-            // eachElem.items.push(item)
         }
         return eachElem;
     })
