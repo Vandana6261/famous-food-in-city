@@ -7,7 +7,7 @@ let form = document.querySelector("form")
 let allUser = JSON.parse(localStorage.getItem("allUser"))
 let loginUser = JSON.parse(localStorage.getItem("loginUser"))
 let allItems = JSON.parse(localStorage.getItem("allItems")) || []
-// console.log(loginUser)
+console.log(loginUser)
 // console.log(allUser)
 
 form.addEventListener("submit", (e) => {
@@ -32,7 +32,8 @@ form.addEventListener("submit", (e) => {
     localStorage.setItem("allItems", JSON.stringify(allItems))
 
     let loginUserName = loginUser[0].userName;
-    console.log(loginUserName)
+    // console.log(loginUserName)
+    console.log(loginUser[0].userName)
 
     loginUser[0].items.push(item)
     localStorage.setItem("loginUser", JSON.stringify(loginUser))
@@ -42,7 +43,7 @@ form.addEventListener("submit", (e) => {
             let newItems = [...eachElem.items]
             newItems.push(item)
             return {...eachElem, items: newItems}
-            eachElem.items.push(item)
+            // eachElem.items.push(item)
         }
         return eachElem;
     })

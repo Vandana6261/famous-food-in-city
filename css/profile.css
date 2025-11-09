@@ -53,6 +53,7 @@ i:hover {
     color: black;
     padding: 10px;
     font-size: 20px;
+    min-height: 100vh;
 }
 .left p {
     margin-top: 10px;

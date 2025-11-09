@@ -10,7 +10,7 @@ let allFoodDiv = document.getElementById("allFoodDiv")
 
 let loginUser = JSON.parse(localStorage.getItem("loginUser"))
 
-let allItems = JSON.parse(localStorage.getItem("allItems")) || []
+let items = loginUser[0].items
 
 addItem.addEventListener("click", () => {
     window.location.href = "./item.html"
@@ -19,7 +19,6 @@ addItem.addEventListener("click", () => {
 backBtn.addEventListener("click", () => {
     window.location.href = "./main.html"
 })
-
 
 
 span1.textContent = loginUser[0].name
@@ -34,33 +33,42 @@ email.appendChild(span3)
 
 
 let displayFood = (arr) => {
-  arr.forEach((eachItem, index) => {
-    let foodItemDiv = document.createElement("div");
-    let foodImg = document.createElement("div");
-    let img = document.createElement("img");
-    let foodDetails = document.createElement("div");
-    let itemName = document.createElement("p");
-    let famouCity = document.createElement("p");
+    if(arr.length > 0) {
 
-    foodItemDiv.classList.add("foodItem");
-    foodImg.classList.add("foodImg");
-    foodDetails.classList.add("foodDetails");
+        arr.forEach((eachItem, index) => {
+          let foodItemDiv = document.createElement("div");
+          let foodImg = document.createElement("div");
+          let img = document.createElement("img");
+          let foodDetails = document.createElement("div");
+          let itemName = document.createElement("p");
+          let famouCity = document.createElement("p");
+      
+          foodItemDiv.classList.add("foodItem");
+          foodImg.classList.add("foodImg");
+          foodDetails.classList.add("foodDetails");
+      
+          img.src = eachItem.imageUrl;
+          itemName.textContent = eachItem.itemName;
+          famouCity.textContent = eachItem.city;
+      
+          foodImg.appendChild(img);
+      
+          foodItemDiv.appendChild(foodImg);
+      
+          foodDetails.appendChild(itemName);
+          foodDetails.appendChild(famouCity);
+      
+          foodItemDiv.appendChild(foodDetails);
+          allFoodDiv.appendChild(foodItemDiv);
+        });
+    } else {
+        let p = document.createElement("p")
+        p.style.fontSize = "25px"
 
-    img.src = eachItem.imageUrl;
-    itemName.textContent = eachItem.itemName;
-    famouCity.textContent = eachItem.city;
-
-    foodImg.appendChild(img);
-
-    foodItemDiv.appendChild(foodImg);
-
-    foodDetails.appendChild(itemName);
-    foodDetails.appendChild(famouCity);
-
-    foodItemDiv.appendChild(foodDetails);
-    allFoodDiv.appendChild(foodItemDiv);
-  });
+        p.textContent = "OOPs!, No item added by you"
+        allFoodDiv.appendChild(p)
+    }
 };
 
 
-displayFood(allItems)
+displayFood(items)

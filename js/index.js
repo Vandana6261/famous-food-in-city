@@ -70,8 +70,6 @@ signupForm.addEventListener("submit", (e) => {
       items: [],
     };
 
-    loginUser[0] = userObj
-    localStorage.setItem("loginUser", JSON.stringify(loginUser))
 
     // console.log(userExist());
     if (userExist(email)) {
@@ -83,8 +81,13 @@ signupForm.addEventListener("submit", (e) => {
       localStorage.setItem("allUser", JSON.stringify(allUser));
       // loginUser[0] = loginUserObject;
       // localStorage.setItem("loginUser", JSON.stringify(loginUser))
+
+      loginUser[0] = userObj
+      localStorage.setItem("loginUser", JSON.stringify(loginUser))
       
       window.location.href = "./main.html"
+
+
       nameField.value = "";
       userNameField.value = "";
       emailField.value = "";
