@@ -9,6 +9,7 @@ window.addEventListener("load", () => {
   allUser = JSON.parse(localStorage.getItem("allUser")) || [];
 });
 
+
 // kya email pehle se kisi aur user ka to nhi hai 
 let userExist = (email) => {
   return allUser.some((eachElem) => {
@@ -29,7 +30,7 @@ let passwordCorrect = (password) => {
 };
 
 loginBtn.addEventListener("click", () => {
-  console.log("btn is clicked");
+  // console.log("btn is clicked");
   signupForm.style.top = "-500%";
   signupForm.style.position = "absolute";
   loginForm.style.top = "0%";
@@ -37,7 +38,7 @@ loginBtn.addEventListener("click", () => {
 });
 
 signBtn.addEventListener("click", () => {
-  console.log("sign up clicked");
+  // console.log("sign up clicked");
   loginForm.style.position = "absolute";
   loginForm.style.top = "-500%";
   signupForm.style.top = "0%";
@@ -68,13 +69,11 @@ signupForm.addEventListener("submit", (e) => {
       password: password,
       items: [],
     };
-    let loginUserObject = {
-      userName: userName,
-      password: password,
-      items: [],
-    }
 
-    console.log(userExist());
+    loginUser[0] = userObj
+    localStorage.setItem("loginUser", JSON.stringify(loginUser))
+
+    // console.log(userExist());
     if (userExist(email)) {
       alert("This user email already exists please login");
     } else if (userNameExists(userName)) {
@@ -82,8 +81,8 @@ signupForm.addEventListener("submit", (e) => {
     } else {
       allUser.push(userObj);
       localStorage.setItem("allUser", JSON.stringify(allUser));
-      loginUser[0] = loginUserObject;
-      localStorage.setItem("loginUser", JSON.stringify(loginUser))
+      // loginUser[0] = loginUserObject;
+      // localStorage.setItem("loginUser", JSON.stringify(loginUser))
       
       window.location.href = "./main.html"
       nameField.value = "";
@@ -108,11 +107,10 @@ loginForm.addEventListener("submit", (e) => {
   } else if(!passwordCorrect(password)) {
     alert("UserName doesn't match")
   } else {
-    let loginUserObject = {
-      userName: userName,
-      password: password,
-      items: [],
-    }
+    let loginUserObject = allUser.filter((eachUser) => {
+      return eachUser.userName == userName
+    })
+    console.log(loginUserObject)
     loginUser[0] = loginUserObject
     localStorage.setItem("loginUser", JSON.stringify(loginUser))
     console.log("Login successfull")

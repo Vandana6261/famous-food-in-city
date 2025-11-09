@@ -86,3 +86,27 @@ button {
 #sign-up-form {
     /* display: none; */
 }
+
+
+
+@media screen and (max-width: 550px) {
+    .main {
+        padding: 10px 0px 0px 10px;
+        width: 100%;
+        /* background-color: red; */
+    }
+    .form {
+        padding: 20px;
+        width: 90%;
+        /* margin: 0px; */
+    }
+    input {
+        width: fit-content;
+        padding: 5px 10px;
+        font-size: medium;
+    }
+    button {
+        padding: 10px 20px;
+        border-radius: 5vw;
+    }
+}

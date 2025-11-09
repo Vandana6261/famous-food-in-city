@@ -3,10 +3,10 @@ let profileBtn = document.getElementById("profileBtn")
 
 let form = document.querySelector("form")
 
-let items = []
 
 let allUser = JSON.parse(localStorage.getItem("allUser"))
 let loginUser = JSON.parse(localStorage.getItem("loginUser"))
+let allItems = JSON.parse(localStorage.getItem("allItems")) || []
 // console.log(loginUser)
 // console.log(allUser)
 
@@ -26,20 +26,40 @@ form.addEventListener("submit", (e) => {
         city: famouCity
     }
 
-    items.push(item)
-    localStorage.setItem("allItems", JSON.stringify(items))
+    // items.push(item)
+    allItems.push(item)
+    // console.log(allItems)
+    localStorage.setItem("allItems", JSON.stringify(allItems))
 
     let loginUserName = loginUser[0].userName;
     console.log(loginUserName)
 
+    loginUser[0].items.push(item)
+    localStorage.setItem("loginUser", JSON.stringify(loginUser))
+    
     let newAllUser = allUser.map((eachElem) => {
         if(eachElem.userName === loginUserName) {
+            let newItems = [...eachElem.items]
+            newItems.push(item)
+            return {...eachElem, items: newItems}
             eachElem.items.push(item)
         }
+        return eachElem;
     })
-    console.log("newAllUser", newAllUser)
+    
+    localStorage.setItem("allUser", JSON.stringify(newAllUser))
+    allUser = JSON.parse(localStorage.getItem("allUser"))
 
     itemNameField.value = ""
     famousCityField.value = ""
     imgUrlField.value = ""
+})
+
+backBtn.addEventListener("click", () => {
+    window.location.href = "./main.html"
+})
+
+
+profileBtn.addEventListener("click", () => {
+    window.location.href = "./profile.html"
 })

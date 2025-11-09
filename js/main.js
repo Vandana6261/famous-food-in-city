@@ -2,6 +2,7 @@ let input = document.getElementById("foodName");
 let button = document.querySelector("button");
 let main = document.getElementById("allFoodDiv");
 
+let profileBtn = document.getElementById("profileBtn")
 let addItem = document.getElementById("addItem")
 
 // let foodItemDiv = document.createElement("div");
@@ -15,26 +16,28 @@ let addItem = document.getElementById("addItem")
 // foodImg.classList.add("foodImg")
 // foodDetails.classList.add("foodDetails")
 
-let allItems = [
-  {
-    itemName: "Poha",
-    imageUrl:
-      "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
-    city: "Indore",
-  },
-  {
-    itemName: "Vada Pav",
-    imageUrl:
-      "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
-    city: "Mumbai",
-  },
-  {
-    itemName: "Jalebi",
-    imageUrl:
-      "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
-    city: "Delhi",
-  },
-];
+// let allItems = [
+//   {
+//     itemName: "Poha",
+//     imageUrl:
+//       "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
+//     city: "Indore",
+//   },
+//   {
+//     itemName: "Vada Pav",
+//     imageUrl:
+//       "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
+//     city: "Mumbai",
+//   },
+//   {
+//     itemName: "Jalebi",
+//     imageUrl:
+//       "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
+//     city: "Delhi",
+//   },
+// ];
+
+allItems = JSON.parse(localStorage.getItem("allItems")) || []
 
 
 let displayFood = (arr) => {
@@ -86,14 +89,6 @@ button.addEventListener("click", (e) => {
     main.innerHTML = "";
     displayFood(allItems);
   }
-  // else {
-  //     if (main.innerHTML == "") {
-  //       displayFood(allItems);
-  //     } else {
-  //       let p = document.createElement("p");
-  //       p.textContent = "City not Found";
-  //     }
-  //   }
   input.value = "";
 });
 
@@ -102,4 +97,13 @@ addItem.addEventListener("click", () => {
     window.location.href = "./item.html"
 })
 
+profileBtn.addEventListener("click", () => {
+    window.location.href = "./profile.html"
+})
+
 displayFood(allItems);
+
+
+
+let loginUser = JSON.parse(localStorage.getItem("loginUser"))
+console.log(loginUser)

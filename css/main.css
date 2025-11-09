@@ -46,6 +46,7 @@ button {
 i {
     font-size: 25px;
     border: none;
+    transition: all 0.5s;
 }
 i:hover {
     scale: 1.25;
@@ -61,6 +62,7 @@ i:hover {
     padding: 20px;
     display: flex;
     justify-content: space-evenly;
+    align-items: center;
     flex-wrap: wrap;
     gap: 40px 10px;
 }
@@ -79,7 +81,8 @@ i:hover {
     overflow: hidden;
 }
 img {
-    width: 300px;
+    max-width: 300px;
+    /* max-height: 200px; */
 }
 p {
     font-size: 25px;
