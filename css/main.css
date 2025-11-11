@@ -44,59 +44,57 @@ button {
     gap: 10px;
 }
 i {
-    font-size: 25px;
+    font-size: 30px;
     border: none;
-    transition: all 0.5s;
+    transition: all 0.2s;
 }
 i:hover {
-    scale: 1.25;
+    scale: 0.9;
 }
 
 
 .main {
     color: white;
-    /* background-color: red; */
     margin: 40px auto 40px;
     width: 90%;
     min-height: 70vh;
     padding: 20px;
     display: flex;
     justify-content: space-evenly;
-    align-items: center;
+    /* align-items: center; */
     flex-wrap: wrap;
     gap: 40px 10px;
 }
-.foodItems {
-    /* margin: auto; */
-    flex: 1;
-    width: 10vw;
+.foodItem {
+    flex-basis: 25vw;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    align-items: center;
+    /* flex-wrap: wrap; */
+    /* gap: 10px; */
+    background-color: rgba(71, 30, 30, 0.377);
+    padding: 10px;
+    border-radius: 10px;
 
 }
 .foodImg {
-    /* background-color: red; */
-    max-width: 300px;
-    max-height: 250px;
     border-radius: 30px;
-    /* background-color: rebeccapurple; */
     overflow: hidden;
 }
 img {
-    width: 100%;
-    overflow: hidden;
-    overflow-y: hidden;
-    /* max-height: 200px; */
+    width: 200px;
+    height: 200px;
+    /* max-width: 200px; */
 }
 p {
     font-size: 25px;
     color: aliceblue;
     text-align: center;
-    background-color: rgba(128, 128, 128, 0.623);
+    background-color: rgba(128, 128, 128, 0.26);
     border-radius: 10px;
     padding: 10px 20px;
     margin-top: 10px;
+    /* width: 80%; */
 }
 
 

@@ -16,26 +16,7 @@ let addItem = document.getElementById("addItem")
 // foodImg.classList.add("foodImg")
 // foodDetails.classList.add("foodDetails")
 
-// let allItems = [
-//   {
-//     itemName: "Poha",
-//     imageUrl:
-//       "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
-//     city: "Indore",
-//   },
-//   {
-//     itemName: "Vada Pav",
-//     imageUrl:
-//       "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
-//     city: "Mumbai",
-//   },
-//   {
-//     itemName: "Jalebi",
-//     imageUrl:
-//       "https://media.istockphoto.com/id/670526200/photo/poha-indian-snacks.jpg?s=612x612&w=0&k=20&c=iEVKSfRzmcHxPIz1fKQBNzmcRpLbseh5vjXaRVckRZA=",
-//     city: "Delhi",
-//   },
-// ];
+
 
 allItems = JSON.parse(localStorage.getItem("allItems")) || []
 

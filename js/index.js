@@ -108,7 +108,7 @@ loginForm.addEventListener("submit", (e) => {
   if(!userNameExists(userName)) {
     alert("This userName doesn't exists")
   } else if(!passwordCorrect(password)) {
-    alert("UserName doesn't match")
+    alert("Password doesn't match")
   } else {
     let loginUserObject = allUser.filter((eachUser) => {
       return eachUser.userName == userName

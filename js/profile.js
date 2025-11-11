@@ -7,6 +7,9 @@ let span1 = document.createElement("span")
 let span2 = document.createElement("span")
 let span3 = document.createElement("span")
 let allFoodDiv = document.getElementById("allFoodDiv")
+let logoutBtn = document.getElementById("logout")
+
+
 
 let loginUser = JSON.parse(localStorage.getItem("loginUser"))
 
@@ -18,6 +21,11 @@ addItem.addEventListener("click", () => {
 
 backBtn.addEventListener("click", () => {
     window.location.href = "./main.html"
+})
+
+logoutBtn.addEventListener("click", () => {
+    localStorage.setItem("loginUser", [])
+    window.location.href = "./index.html"
 })
 
 

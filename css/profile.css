@@ -28,14 +28,36 @@ header {
     top: 0%;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
 }
+.left {
+    /* background-color: aqua; */
+}
+.right-heading {
+    /* background-color: blue; */
+    display: flex;
+    align-items: center;
+    gap: 10px;
 
-i {
-    font-size: 25px;
+}
+#logout {
+    padding: 8px 16px;
+    border-radius: 10px;
     border: none;
-    transition: all 0.5s;
+    color: white;
+    font-size: 16px;
+    background-color: rgba(56, 20, 20, 0.685);
+    transition: all 0.3s;
+}
+#logout:hover {
+    background-color: rgba(20, 1, 1, 0.712);
+    scale: 0.9;
+}
+i {
+    font-size: 30px;
+    border: none;
+    transition: all 0.2s;
 }
 i:hover {
-    scale: 1.25;
+    scale: 0.9;
 }
 
 .main {
@@ -65,7 +87,7 @@ span {
 
 .right {
     /* background-color: red; */
-    /* width: 100%; */
+    width: 100%;
 }
 
 .right h2 {
@@ -84,16 +106,27 @@ span {
     align-items: center;
     flex-wrap: wrap;
     gap: 40px 10px;
+    /* background-color: red; */
 }
 
 
 
-.foodItems {
-    flex: 1;
+.foodItem {
+    /* flex: 1;
     width: 10vw;
     display: flex;
     flex-direction: column;
+    gap: 10px; */
+
+    flex-basis: 20vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* flex-wrap: wrap; */
     gap: 10px;
+    background-color:  rgba(71, 30, 30, 0.377);
+    padding: 10px;
+    border-radius: 10px;
 
 }
 .foodImg {
@@ -102,7 +135,9 @@ span {
     overflow: hidden;
 }
 img {
-    max-width: 300px;
+    width: 200px;
+    height: 200px;
+    /* max-width: 300px; */
 }
 .right p {
     font-size: 25px;
